@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal GPK Akademik & Pentadbiran — Sekolah Rendah Integrasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .hero-showcase {
+      background-color: #0f172a;
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.78) 55%, rgba(30, 58, 138, 0.70) 100%), var(--hero-bg, url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80'));
+      background-size: cover;
+      background-position: center;
+    }
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
+    }
+    .tab-pill-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+    .tab-pill-inactive {
+      color: #475569;
+      font-weight: 600;
+    }
+    .tab-pill-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BAR ATAS RASMI (NAVBAR MINIMALIS) -->
+  <header class="bg-slate-950 text-white sticky top-0 z-40 border-b border-slate-800/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+          <img id="schoolLogoImg" src="" alt="Logo" class="w-full h-full object-contain hidden p-1 bg-white" />
+          <span id="schoolLogoFallback" class="text-amber-400 font-extrabold text-sm">GPK</span>
+        </div>
+        <div class="truncate">
+          <p id="schoolNameTop" class="text-[10px] font-bold uppercase tracking-widest text-amber-400 truncate">
+            SEKOLAH RENDAH INTEGRASI • KPM & JAIS
+          </p>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">
+            GPK AKADEMIK DAN PENTADBIRAN
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="cloudStatusBadge" class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">
+          Menyambung...
+        </span>
+        <span id="roleIndicator" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white/10 text-amber-200 border border-white/15">
+          Mod Guru
+        </span>
+        <button id="btnToggleMode" onclick="window.handleModeSwitch()" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer">
+          Log Masuk GPK
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SHOWCASE & PROFIL PENTADBIR -->
+  <section id="heroSection" class="hero-showcase text-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-amber-300 font-semibold">
+            <span id="liveDateDisplay">Memuatkan tarikh...</span>
+            <span>•</span>
+            <span id="schoolWeekBadge">Minggu Persekolahan Semasa</span>
+          </div>
+          <h2 id="heroHeadlineDisplay" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Pusat Sehenti Pengurusan Akademik, Kurikulum & Pentadbiran Sekolah
+          </h2>
+          <p id="heroSubtextDisplay" class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+            Akses terus repositori dokumen rasmi, takwim peperiksaan KPM & JAIS, jadual waktu, serta makluman terkini untuk warga pendidik.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button onclick="window.switchTab('repositori')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition shadow cursor-pointer">
+              📁 Terokai Dokumen Guru
+            </button>
+            <button onclick="window.switchTab('pautan')" class="bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer">
+              🔗 Sistem KPM & JAIS
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-white shadow-lg">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-800 border-2 border-amber-400/60 overflow-hidden shrink-0 flex items-center justify-center shadow">
+                <img id="gpkAvatarImg" src="" alt="Profil GPK" class="w-full h-full object-cover hidden" />
+                <span id="gpkAvatarFallback" class="text-amber-300 font-extrabold text-xl">GPK</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  Pentadbir Akademik
+                </span>
+                <h3 id="gpkNameDisplay" class="font-bold text-base sm:text-lg leading-snug mt-1">
+                  Guru Penolong Kanan Akademik
+                </h3>
+                <p class="text-xs text-slate-300">Unit Kurikulum KPM & JAIS</p>
+              </div>
+            </div>
+            <p id="gpkQuoteDisplay" class="mt-4 pt-3 border-t border-white/15 text-xs text-slate-200 italic leading-relaxed">
+              "Memacu kecemerlangan akademik bersepadu dan pengurusan pentadbiran yang sistematik serta berintegriti."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAR NAVIGASI PILL MODEN -->
+  <div class="bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button onclick="window.switchTab('repositori')" id="tab-repositori" class="tab-pill-active px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          📁 Repositori & Hebahan
+        </button>
+        <button onclick="window.switchTab('pautan')" id="tab-pautan" class="tab-pill-inactive px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          🔗 Direktori KPM & JAIS
+        </button>
+        <button onclick="window.switchTab('dashboard')" id="tab-dashboard" class="gpk-only hidden tab-pill-inactive px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          📊 Papan Pemuka GPK
+        </button>
+        <button onclick="window.switchTab('akademik')" id="tab-akademik" class="gpk-only hidden tab-pill-inactive px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          🎓 Kurikulum KPM & JAIS
+        </button>
+        <button onclick="window.switchTab('pentadbiran')" id="tab-pentadbiran" class="gpk-only hidden tab-pill-inactive px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          📋 Operasi & Relief
+        </button>
+        <button onclick="window.switchTab('tetapan')" id="tab-tetapan" class="gpk-only hidden tab-pill-inactive px-4 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          🖼️ Tetapan & Galeri
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANDUNGAN UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ================= TAB 1: REPOSITORI, POSTER & GALERI (GURU & GPK) ================= -->
+    <section id="view-repositori" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bento-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div id="posterImageBox" class="relative h-56 sm:h-64 bg-slate-900 overflow-hidden group">
+            <img id="bannerPosterImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Poster Hebahan" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 shadow">
+              Hebahan Rasmi
+            </span>
+            <button onclick="window.previewImage(document.getElementById('bannerPosterImg').src, document.getElementById('bannerTitleDisplay').textContent)" class="absolute bottom-3 right-3 text-xs font-semibold bg-white/90 hover:bg-white text-slate-900 px-3 py-1.5 rounded-lg shadow cursor-pointer">
+              🔍 Besarkan Poster
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 id="bannerTitleDisplay" class="font-bold text-lg text-slate-900 leading-snug">
+                Makluman Terkini Unit Akademik & Pentadbiran
+              </h3>
+              <p id="bannerDescDisplay" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                Sila muat turun dokumen rasmi, takwim peperiksaan UASA/UPKK/PSRA, dan jadual waktu terkini melalui ruangan repositori di bawah.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bento-card rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded">Sorotan Visual</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Lensa Akademik & Aktiviti Sekolah</h3>
+            </div>
+            <button onclick="window.switchTab('tetapan')" class="gpk-only hidden text-xs font-semibold text-blue-800 hover:underline cursor-pointer">
+              Ubah Gambar Galeri →
+            </button>
+          </div>
+          <div id="galleryGridContainer" class="grid grid-cols-2 gap-3.5 flex-1"></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bento-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-l-4 border-l-blue-900">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Repositori Dokumen & Muat Turun Guru</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Bahan kurikulum KPM, kurikulum JAIS, jadual waktu, dan surat pekeliling dari Google Drive.</p>
+          </div>
+          <button onclick="window.openDocModal()" class="gpk-only hidden bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm shrink-0 cursor-pointer">
+            + Tambah Dokumen Drive
+          </button>
+        </div>
+
+        <div class="bento-card rounded-xl p-3.5 flex flex-col sm:flex-row gap-3">
+          <input type="text" id="searchDoc" oninput="window.renderDocs()" placeholder="Cari tajuk dokumen, pekeliling, jadual, minit mesyuarat..." class="flex-1 px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          <select id="filterCategory" onchange="window.renderDocs()" class="px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
+            <option value="SEMUA">Semua Kategori</option>
+            <option value="Kurikulum KPM">Kurikulum KPM (UASA / PBD)</option>
+            <option value="Kurikulum JAIS">Kurikulum JAIS (UPKK / PSRA)</option>
+            <option value="Pentadbiran & Takwim">Pentadbiran & Takwim</option>
+            <option value="Jadual & Relief">Jadual Waktu & Guru Ganti</option>
+          </select>
+        </div>
+
+        <div id="docListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: DIREKTORI KPM & JAIS (UMUM) ================= -->
+    <section id="view-pautan" class="hidden space-y-6">
+      <div class="bento-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Direktori Sistem Rasmi KPM, JAIS & Sekolah</h2>
+          <p class="text-sm text-slate-500">Akses pantas terus ke portal pengurusan data murid, guru, dan pentaksiran (terbuka kepada guru).</p>
+        </div>
+        <button onclick="window.openLinkModal()" class="gpk-only hidden bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+          + Tambah Pautan Umum
+        </button>
+      </div>
+
+      <div id="linksContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ================= TAB 3: PAPAN PEMUKA GPK (GPK SAHAJA) ================= -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <!-- KPI RINGKAS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card p-5 rounded-2xl border-l-4 border-l-blue-900">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Dokumen Aktif Guru</p>
+          <p id="statTotalDocs" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p class="text-xs text-slate-500 mt-1">Tersedia untuk muat turun</p>
+        </div>
+        <div class="bento-card p-5 rounded-2xl border-l-4 border-l-emerald-600">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Status e-RPH Mingguan</p>
+          <p class="text-2xl font-extrabold text-emerald-700 mt-1">96.4%</p>
+          <p class="text-xs text-slate-500 mt-1">Aliran KPM & Diniyah JAIS</p>
+        </div>
+        <div class="bento-card p-5 rounded-2xl border-l-4 border-l-amber-500">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Guru Ganti Hari Ini</p>
+          <p id="statTotalRelief" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          <p class="text-xs text-slate-500 mt-1">Jadual relief direkodkan</p>
+        </div>
+        <div class="bento-card p-5 rounded-2xl border-l-4 border-l-indigo-600">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Tugasan Belum Selesai</p>
+          <p id="statPendingTasks" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+          <p class="text-xs text-slate-500 mt-1">Senarai semak GPK 1</p>
+        </div>
+      </div>
+
+      <!-- RUANGAN KHAS: SISTEM & PAUTAN PERIBADI GPK (SULIT) -->
+      <div class="bento-card rounded-2xl p-5 border-t-4 border-t-amber-500 bg-gradient-to-br from-white to-amber-50/30">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-amber-300">
+                🔒 Akses Peribadi GPK Sahaja
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Sistem & Pautan Kerja Sulit (Contoh: Sistem Jana Jadual)</h3>
+            <p class="text-xs text-slate-500">Pautan di bawah hanya dipaparkan selepas log masuk PIN GPK dan tidak kelihatan kepada guru lain.</p>
+          </div>
+          <button onclick="window.openPrivateLinkModal()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shadow-xs shrink-0 cursor-pointer">
+            + Tambah Sistem Peribadi
+          </button>
+        </div>
+
+        <div id="privateLinksContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- SENARAI SEMAK TINDAKAN GPK -->
+      <div class="bento-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Senarai Semak Tindakan Segera GPK</h3>
+            <p class="text-xs text-slate-500">Rekod peribadi urusan akademik & pentadbiran harian.</p>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="newTaskInput" placeholder="Tambah tugasan baru..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-800" />
+            <button onclick="window.addTask()" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-3.5 py-1.5 rounded-lg cursor-pointer">
+              Tambah
+            </button>
+          </div>
+        </div>
+        <ul id="taskListContainer" class="divide-y divide-slate-100"></ul>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: PEMANTAUAN KPM & JAIS (GPK SAHAJA) ================= -->
+    <section id="view-akademik" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bento-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-800">Aliran Kebangsaan</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Pengurusan Kurikulum KPM</h3>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Pentaksiran Bilik Darjah (PBD) & UASA</p>
+                <p class="text-xs text-slate-500">Pengisian tahap penguasaan dalam sistem idMe / MOEIS</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">Aktif</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Pencerapan PdPc (SKPM Kualiti@Sekolah)</p>
+                <p class="text-xs text-slate-500">Fasa 1 & Fasa 2 mengikut takwim panitia teras</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-800">Dalam Proses</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Semakan Buku Latihan & Hasil Kerja Murid</p>
+                <p class="text-xs text-slate-500">BM, BI, Matematik, Sains & Sejarah</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-100 text-blue-800">Berjadual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Aliran Diniyah Negeri</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Pengurusan Kurikulum JAIS</h3>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Penyelarasan UPKK (Tahun 5) & PSRA (Tahun 6)</p>
+                <p class="text-xs text-slate-500">Pendaftaran calon, kelas tambahan & ujian percubaan</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">Aktif</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Pentaksiran Amali Solat & Penghayatan Cara Hidup Islam</p>
+                <p class="text-xs text-slate-500">Rekod markah PAFA / PCHI & Tilawah Al-Quran</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-800">Dalam Proses</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-slate-800">Penyeliaan Buku Teks & Kitab Diniyah JAIS</p>
+                <p class="text-xs text-slate-500">Tauhid, Feqah, Akhlak, Sirah, Bahasa Arab & Jawi</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-100 text-blue-800">Berjadual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: OPERASI & GURU GANTI (GPK SAHAJA) ================= -->
+    <section id="view-pentadbiran" class="hidden space-y-6">
+      <div class="bento-card rounded-2xl p-5">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-slate-900">Rekod Agihan Guru Ganti (Relief) Harian</h3>
+          <p class="text-xs text-slate-500">Catat guru tidak hadir (CRK / Kursus / Cuti Sakit) dan guru ganti bertugas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <input type="text" id="relAbsent" placeholder="Nama Guru Tidak Hadir" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+          <input type="text" id="relReason" placeholder="Sebab (CRK/Kursus/MC)" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+          <input type="text" id="relClass" placeholder="Kelas & Masa (cth: 4 Ibnu Sina - 8.30)" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+          <input type="text" id="relSub" placeholder="Nama Guru Ganti" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white" />
+          <button onclick="window.addRelief()" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
+            Rekod Relief
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">Guru Tidak Hadir</th>
+                <th class="py-2.5 px-3 font-semibold">Sebab</th>
+                <th class="py-2.5 px-3 font-semibold">Kelas & Waktu</th>
+                <th class="py-2.5 px-3 font-semibold">Guru Ganti</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="reliefTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: TETAPAN, GAMBAR & GALERI (GPK SAHAJA) ================= -->
+    <section id="view-tetapan" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bento-card rounded-2xl p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-900">Identiti Visual, Ruang Gambar & Galeri Portal</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Tip Pintar: Tampal terus pautan biasa Google Drive (<code class="bg-slate-100 px-1 rounded">.../file/d/.../view</code>)—sistem akan menukarnya secara automatik!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penuh Sekolah</label>
+              <input type="text" id="cfgSchoolName" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Minggu Persekolahan Semasa</label>
+              <input type="text" id="cfgSchoolWeek" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Logo Sekolah</label>
+              <input type="url" id="cfgLogoUrl" placeholder="Tampal link Google Drive / URL gambar" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Gambar Latar Hero Utama</label>
+              <input type="url" id="cfgHeaderBgUrl" placeholder="Tampal link Google Drive / URL gambar" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama & Gelaran GPK</label>
+              <input type="text" id="cfgGpkName" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Gambar Profil GPK</label>
+              <input type="url" id="cfgGpkAvatarUrl" placeholder="Tampal link Google Drive / URL gambar" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Moto / Kata Aluan Ringkas GPK</label>
+              <input type="text" id="cfgGpkQuote" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+
+            <div class="sm:col-span-2 border-t border-slate-100 pt-3">
+              <p class="text-xs font-bold text-blue-900">Poster Hebahan Utama (Muka Hadapan Kiri)</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Hebahan</label>
+              <input type="text" id="cfgBannerTitle" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Gambar Poster Hebahan</label>
+              <input type="url" id="cfgBannerPosterUrl" placeholder="Tampal link Google Drive / URL poster" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Hebahan</label>
+              <textarea id="cfgBannerDesc" rows="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 border-t border-slate-100 pt-3">
+              <p class="text-xs font-bold text-blue-900">Galeri Lensa Akademik & Aktiviti (4 Slot Gambar Muka Hadapan Kanan)</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold text-slate-600">Slot Gambar 1</p>
+              <input type="text" id="galTitle1" placeholder="Tajuk Aktiviti 1" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+              <input type="url" id="galUrl1" placeholder="Link Google Drive / URL Gambar 1" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold text-slate-600">Slot Gambar 2</p>
+              <input type="text" id="galTitle2" placeholder="Tajuk Aktiviti 2" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+              <input type="url" id="galUrl2" placeholder="Link Google Drive / URL Gambar 2" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold text-slate-600">Slot Gambar 3</p>
+              <input type="text" id="galTitle3" placeholder="Tajuk Aktiviti 3" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+              <input type="url" id="galUrl3" placeholder="Link Google Drive / URL Gambar 3" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold text-slate-600">Slot Gambar 4</p>
+              <input type="text" id="galTitle4" placeholder="Tajuk Aktiviti 4" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+              <input type="url" id="galUrl4" placeholder="Link Google Drive / URL Gambar 4" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="window.saveBranding()" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer shadow">
+              Simpan & Kemas Kini Semua Gambar
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6 h-fit space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Keselamatan Akses Mod GPK</h3>
+            <p class="text-xs text-slate-500 mt-1">Tukar nombor PIN lalai (1234) kepada nombor PIN peribadi anda.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombor PIN Baharu (4 - 6 angka)</label>
+            <input type="password" id="newPinInput" placeholder="Masukkan PIN baharu" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <button onclick="window.updatePin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
+            Simpan PIN Baharu
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Portal Rasmi GPK Akademik & Pentadbiran • Sekolah Rendah Integrasi (Kurikulum KPM & JAIS)
+  </footer>
+
+  <!-- MODAL BESARKAN GAMBAR (LIGHTBOX) -->
+  <div id="imageLightbox" onclick="window.closeLightbox()" class="fixed inset-0 bg-slate-950/85 hidden items-center justify-center z-50 p-4 cursor-pointer">
+    <div class="max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="Pratonton Gambar" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <div class="p-4 flex items-center justify-between bg-white">
+        <p id="lightboxCaption" class="font-bold text-sm text-slate-900"></p>
+        <button onclick="window.closeLightbox()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          Tutup ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOG MASUK PIN GPK -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900">Pengesahan GPK Akademik</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Masukkan PIN keselamatan untuk membuka paparan pentadbiran (PIN lalai: 1234).</p>
+      <input type="password" id="pinInput" placeholder="••••" class="w-full px-4 py-2.5 text-center text-lg tracking-widest border border-slate-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-800" />
+      <div class="flex justify-end gap-2">
+        <button onclick="window.closePinModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+        <button onclick="window.verifyPin()" class="px-4 py-2 text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800 rounded-lg cursor-pointer">Sahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH DOKUMEN GOOGLE DRIVE -->
+  <div id="docModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Muat Naik Pautan Google Drive</h3>
+      <p class="text-xs text-slate-500">Dokumen ini akan terus dipaparkan pada skrin semua guru untuk dimuat turun.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Dokumen</label>
+          <input type="text" id="docTitle" placeholder="Contoh: Jadual Waktu Induk Sesi 2026" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+            <select id="docCategory" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="Kurikulum KPM">Kurikulum KPM</option>
+              <option value="Kurikulum JAIS">Kurikulum JAIS</option>
+              <option value="Pentadbiran & Takwim">Pentadbiran & Takwim</option>
+              <option value="Jadual & Relief">Jadual & Relief</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Format Fail</label>
+            <select id="docFormat" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="PDF">Dokumen PDF</option>
+              <option value="WORD">Word / Google Docs</option>
+              <option value="EXCEL">Excel / Google Sheets</option>
+              <option value="FOLDER">Folder Google Drive</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Pautan Google Drive (Share Link)</label>
+          <input type="url" id="docUrl" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Ringkas (Pilihan)</label>
+          <input type="text" id="docDesc" placeholder="Contoh: Sila muat turun sebelum mesyuarat Jumaat" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="window.closeDocModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+        <button onclick="window.saveDoc()" class="px-4 py-2 text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800 rounded-lg cursor-pointer">Simpan & Terbitkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH PAUTAN PANTAS UMUM -->
+  <div id="linkModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Tambah Pautan Sistem Umum</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sistem / Portal</label>
+          <input type="text" id="linkName" placeholder="Contoh: Sistem e-Operasi KPM" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Aliran</label>
+          <select id="linkTag" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="KPM">KPM</option>
+            <option value="JAIS">JAIS</option>
+            <option value="SEKOLAH">SEKOLAH</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat URL</label>
+          <input type="url" id="linkUrl" placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="window.closeLinkModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+        <button onclick="window.saveLink()" class="px-4 py-2 text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800 rounded-lg cursor-pointer">Simpan Pautan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH SISTEM PERIBADI GPK (SULIT) -->
+  <div id="privateLinkModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 border-t-4 border-t-amber-500">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-amber-300">🔒 Sulit • GPK Sahaja</span>
+        <h3 class="text-lg font-bold text-slate-900 mt-1">Tambah Pautan Sistem Peribadi</h3>
+        <p class="text-xs text-slate-500">Hanya anda dapat melihat dan mengakses pautan ini selepas memasukkan PIN GPK.</p>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sistem / Aplikasi</label>
+          <input type="text" id="privLinkName" placeholder="Contoh: Sistem Jana Jadual Waktu Sekolah" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Ringkas (Pilihan)</label>
+          <input type="text" id="privLinkDesc" placeholder="Contoh: Penjana jadual waktu induk & relief guru" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat URL Sistem</label>
+          <input type="url" id="privLinkUrl" placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="window.closePrivateLinkModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+        <button onclick="window.savePrivateLink()" class="px-4 py-2 text-sm font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 rounded-lg cursor-pointer">Simpan Sistem Peribadi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKRIP UTAMA & FIREBASE FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = 'portal-gpk-integrasi';
+
+    // KONFIGURASI FIREBASE CIKGU
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWNS5Jm7dEus1JvlrVyBM97d1ZWaxY2N4",
+      authDomain: "gpkakademik-d6deb.firebaseapp.com",
+      projectId: "gpkakademik-d6deb",
+      storageBucket: "gpkakademik-d6deb.firebasestorage.app",
+      messagingSenderId: "933346683346",
+      appId: "1:933346683346:web:598cab4d524c875d6bc00b"
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let currentRole = 'guru';
+    let gpkPin = localStorage.getItem('gpk_portal_pin') || '1234';
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      const driveMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return trimmed;
+    }
+
+    let state = {
+      branding: {
+        schoolName: 'SEKOLAH RENDAH INTEGRASI • KURIKULUM KPM & JAIS',
+        schoolWeek: 'Minggu Persekolahan Semasa',
+        logoUrl: '',
+        headerBgUrl: '',
+        gpkName: 'Guru Penolong Kanan Akademik & Pentadbiran',
+        gpkAvatarUrl: '',
+        gpkQuote: '"Memacu kecemerlangan akademik bersepadu dan pengurusan pentadbiran yang sistematik serta berintegriti."',
+        bannerTitle: 'Makluman Terkini Unit Akademik & Pentadbiran',
+        bannerDesc: 'Sila muat turun dokumen rasmi, takwim peperiksaan UASA/UPKK/PSRA, dan jadual waktu terkini melalui ruangan repositori di bawah.',
+        bannerPosterUrl: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          { title: 'Mesyuarat Pengurusan Kurikulum', url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80' },
+          { title: 'Penyelarasan UASA, UPKK & PSRA', url: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80' },
+          { title: 'Pemantauan PdPc & Bimbingan Guru', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80' },
+          { title: 'Program Kecemerlangan Akademik', url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      docs: [
+        {
+          id: 'sample-1',
+          title: 'Takwim Induk Akademik KPM & JAIS 2026',
+          category: 'Pentadbiran & Takwim',
+          format: 'PDF',
+          url: 'https://drive.google.com',
+          desc: 'Rujukan tarikh peperiksaan UASA, UPKK, PSRA dan cuti penggal.',
+          date: '30 Nov 2026',
+          createdAt: Date.now()
+        }
+      ],
+      links: [
+        { id: 'l1', name: 'Sistem Pengurusan Identiti (idMe KPM)', tag: 'KPM', url: 'https://idme.moe.gov.my' },
+        { id: 'l2', name: 'e-Operasi KPM', tag: 'KPM', url: 'https://eoperasi.moe.gov.my' },
+        { id: 'l3', name: 'Portal Pendidikan Islam JAIS', tag: 'JAIS', url: 'https://pendidikan.jais.gov.my' },
+        { id: 'l4', name: 'Google Drive Induk Sekolah', tag: 'SEKOLAH', url: 'https://drive.google.com' }
+      ],
+      privateLinks: [],
+      tasks: [
+        { id: 't1', text: 'Semak penghantaran e-RPH guru aliran KPM & JAIS minggu ini', done: false },
+        { id: 't2', text: 'Sahkan jadual peperiksaan percubaan UPKK & PSRA', done: true }
+      ],
+      reliefs: []
+    };
+
+    function setLiveDate() {
+      const now = new Date();
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('liveDateDisplay').textContent = now.toLocaleDateString('ms-MY', options);
+    }
+
+    function applyBranding() {
+      const b = state.branding;
+      document.getElementById('schoolNameTop').textContent = b.schoolName || 'SEKOLAH RENDAH INTEGRASI';
+      document.getElementById('schoolWeekBadge').textContent = b.schoolWeek || 'Minggu Persekolahan Semasa';
+      document.getElementById('gpkNameDisplay').textContent = b.gpkName || 'Guru Penolong Kanan Akademik';
+      document.getElementById('gpkQuoteDisplay').textContent = b.gpkQuote || '';
+      document.getElementById('bannerTitleDisplay').textContent = b.bannerTitle || 'Hebahan Rasmi Unit Akademik';
+      document.getElementById('bannerDescDisplay').textContent = b.bannerDesc || '';
+
+      const logoUrl = normalizeImageUrl(b.logoUrl);
+      const logoImg = document.getElementById('schoolLogoImg');
+      const logoFallback = document.getElementById('schoolLogoFallback');
+      if (logoUrl) {
+        logoImg.src = logoUrl;
+        logoImg.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+      } else {
+        logoImg.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
+      }
+
+      const heroUrl = normalizeImageUrl(b.headerBgUrl);
+      const heroEl = document.getElementById('heroSection');
+      if (heroUrl) {
+        heroEl.style.setProperty('--hero-bg', `url('${heroUrl}')`);
+      } else {
+        heroEl.style.removeProperty('--hero-bg');
+      }
+
+      const avatarUrl = normalizeImageUrl(b.gpkAvatarUrl);
+      const avatarImg = document.getElementById('gpkAvatarImg');
+      const avatarFallback = document.getElementById('gpkAvatarFallback');
+      if (avatarUrl) {
+        avatarImg.src = avatarUrl;
+        avatarImg.classList.remove('hidden');
+        avatarFallback.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        avatarFallback.classList.remove('hidden');
+      }
+
+      const posterUrl = normalizeImageUrl(b.bannerPosterUrl) || 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80';
+      document.getElementById('bannerPosterImg').src = posterUrl;
+
+      const gal = b.gallery || [];
+      const galContainer = document.getElementById('galleryGridContainer');
+      galContainer.innerHTML = [0, 1, 2, 3].map(idx => {
+        const item = gal[idx] || { title: `Sorotan Aktiviti ${idx + 1}`, url: '' };
+        const imgSrc = normalizeImageUrl(item.url) || 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80';
+        const safeTitle = (item.title || `Aktiviti ${idx + 1}`).replace(/'/g, "\\'");
+        return `
+          <div onclick="window.previewImage('${imgSrc}', '${safeTitle}')" class="relative h-32 sm:h-36 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 group cursor-pointer">
+            <img src="${imgSrc}" alt="${item.title || ''}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+            <p class="absolute bottom-2.5 left-2.5 right-2.5 text-white text-xs font-semibold leading-tight line-clamp-2">
+              ${item.title || `Sorotan Aktiviti ${idx + 1}`}
+            </p>
+          </div>
+        `;
+      }).join('');
+
+      if (document.getElementById('cfgSchoolName')) {
+        document.getElementById('cfgSchoolName').value = b.schoolName || '';
+        document.getElementById('cfgSchoolWeek').value = b.schoolWeek || '';
+        document.getElementById('cfgLogoUrl').value = b.logoUrl || '';
+        document.getElementById('cfgHeaderBgUrl').value = b.headerBgUrl || '';
+        document.getElementById('cfgGpkName').value = b.gpkName || '';
+        document.getElementById('cfgGpkAvatarUrl').value = b.gpkAvatarUrl || '';
+        document.getElementById('cfgGpkQuote').value = b.gpkQuote || '';
+        document.getElementById('cfgBannerTitle').value = b.bannerTitle || '';
+        document.getElementById('cfgBannerPosterUrl').value = b.bannerPosterUrl || '';
+        document.getElementById('cfgBannerDesc').value = b.bannerDesc || '';
+
+        [0, 1, 2, 3].forEach(i => {
+          const gItem = gal[i] || { title: '', url: '' };
+          document.getElementById(`galTitle${i + 1}`).value = gItem.title || '';
+          document.getElementById(`galUrl${i + 1}`).value = gItem.url || '';
+        });
+      }
+    }
+
+    window.saveBranding = async function() {
+      const gallery = [1, 2, 3, 4].map(n => ({
+        title: document.getElementById(`galTitle${n}`).value.trim(),
+        url: normalizeImageUrl(document.getElementById(`galUrl${n}`).value.trim())
+      }));
+
+      const updated = {
+        schoolName: document.getElementById('cfgSchoolName').value.trim(),
+        schoolWeek: document.getElementById('cfgSchoolWeek').value.trim(),
+        logoUrl: normalizeImageUrl(document.getElementById('cfgLogoUrl').value.trim()),
+        headerBgUrl: normalizeImageUrl(document.getElementById('cfgHeaderBgUrl').value.trim()),
+        gpkName: document.getElementById('cfgGpkName').value.trim(),
+        gpkAvatarUrl: normalizeImageUrl(document.getElementById('cfgGpkAvatarUrl').value.trim()),
+        gpkQuote: document.getElementById('cfgGpkQuote').value.trim(),
+        bannerTitle: document.getElementById('cfgBannerTitle').value.trim(),
+        bannerPosterUrl: normalizeImageUrl(document.getElementById('cfgBannerPosterUrl').value.trim()),
+        bannerDesc: document.getElementById('cfgBannerDesc').value.trim(),
+        gallery
+      };
+
+      state.branding = updated;
+      applyBranding();
+
+      if (db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'branding'), updated);
+          alert('Semua gambar & tetapan visual berjaya disimpan ke awan!');
+        } catch (err) {
+          console.error(err);
+          alert('Ralat menyimpan ke Firestore.');
+        }
+      } else {
+        alert('Paparan dikemas kini secara lokal.');
+      }
+    };
+
+    window.previewImage = function(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || 'Paparan Gambar Rasmi';
+      const box = document.getElementById('imageLightbox');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    };
+
+    window.closeLightbox = function() {
+      const box = document.getElementById('imageLightbox');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    };
+
+    window.switchTab = function(tabName) {
+      const allTabs = ['repositori', 'pautan', 'dashboard', 'akademik', 'pentadbiran', 'tetapan'];
+      allTabs.forEach(t => {
+        const viewEl = document.getElementById('view-' + t);
+        const tabEl = document.getElementById('tab-' + t);
+        if (viewEl) viewEl.classList.add('hidden');
+        if (tabEl) {
+          tabEl.classList.remove('tab-pill-active');
+          tabEl.classList.add('tab-pill-inactive');
+        }
+      });
+
+      const activeView = document.getElementById('view-' + tabName);
+      const activeTab = document.getElementById('tab-' + tabName);
+      if (activeView) activeView.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.classList.remove('tab-pill-inactive');
+        activeTab.classList.add('tab-pill-active');
+      }
+    };
+
+    window.handleModeSwitch = function() {
+      if (currentRole === 'guru') {
+        document.getElementById('pinInput').value = '';
+        const modal = document.getElementById('pinModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('pinInput').focus();
+      } else {
+        currentRole = 'guru';
+        updateRoleUI();
+        window.switchTab('repositori');
+      }
+    };
+
+    window.closePinModal = function() {
+      const modal = document.getElementById('pinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.verifyPin = function() {
+      const entered = document.getElementById('pinInput').value.trim();
+      if (entered === gpkPin) {
+        currentRole = 'gpk';
+        window.closePinModal();
+        updateRoleUI();
+        window.switchTab('dashboard');
+      } else {
+        alert('Nombor PIN tidak sah. Sila cuba lagi.');
+      }
+    };
+
+    function updateRoleUI() {
+      const gpkElements = document.querySelectorAll('.gpk-only');
+      const indicator = document.getElementById('roleIndicator');
+      const btn = document.getElementById('btnToggleMode');
+
+      if (currentRole === 'gpk') {
+        gpkElements.forEach(el => el.classList.remove('hidden'));
+        indicator.textContent = 'Mod Pentadbir (GPK)';
+        indicator.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        btn.textContent = 'Keluar Mod GPK';
+      } else {
+        gpkElements.forEach(el => el.classList.add('hidden'));
+        indicator.textContent = 'Mod Guru';
+        indicator.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white/10 text-amber-200 border border-white/15';
+        btn.textContent = 'Log Masuk GPK';
+      }
+      window.renderDocs();
+      window.renderLinks();
+      renderPrivateLinks();
+    }
+
+    // DOKUMEN REPOSITORI
+    window.openDocModal = function() {
+      document.getElementById('docTitle').value = '';
+      document.getElementById('docUrl').value = '';
+      document.getElementById('docDesc').value = '';
+      const modal = document.getElementById('docModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDocModal = function() {
+      const modal = document.getElementById('docModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveDoc = async function() {
+      const title = document.getElementById('docTitle').value.trim();
+      const category = document.getElementById('docCategory').value;
+      const format = document.getElementById('docFormat').value;
+      const url = document.getElementById('docUrl').value.trim();
+      const desc = document.getElementById('docDesc').value.trim();
+
+      if (!title || !url) {
+        alert('Sila masukkan Tajuk Dokumen dan Pautan Google Drive.');
+        return;
+      }
+
+      const id = 'doc-' + Date.now();
+      const newDoc = {
+        id,
+        title,
+        category,
+        format,
+        url,
+        desc: desc || 'Dokumen rasmi sekolah.',
+        date: new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: 'short', year: 'numeric' }),
+        createdAt: Date.now()
+      };
+
+      window.closeDocModal();
+
+      if (db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'docs', id), newDoc);
+        } catch (err) {
+          console.error('Ralat simpan ke Firestore:', err);
+          alert('Ralat sambungan Firestore.');
+        }
+      } else {
+        state.docs.unshift(newDoc);
+        window.renderDocs();
+      }
+    };
+
+    window.deleteDocItem = async function(id) {
+      if (!confirm('Padam dokumen ini daripada senarai guru?')) return;
+      if (db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'docs', id));
+        } catch (err) {
+          console.error(err);
+        }
+      } else {
+        state.docs = state.docs.filter(d => d.id !== id);
+        window.renderDocs();
+      }
+    };
+
+    window.shareWhatsApp = function(title, url) {
+      const msg = `*HEBAHAN UNIT AKADEMIK & PENTADBIRAN*\n\nDokumen: *${title}*\nSila muat turun melalui pautan berikut:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.renderDocs = function() {
+      const container = document.getElementById('docListContainer');
+      const search = (document.getElementById('searchDoc')?.value || '').toLowerCase();
+      const cat = document.getElementById('filterCategory')?.value || 'SEMUA';
+
+      const filtered = state.docs.filter(d => {
+        const matchSearch = d.title.toLowerCase().includes(search) || (d.desc && d.desc.toLowerCase().includes(search));
+        const matchCat = cat === 'SEMUA' || d.category === cat;
+        return matchSearch && matchCat;
+      });
+
+      document.getElementById('statTotalDocs').textContent = state.docs.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full bento-card p-8 rounded-2xl text-center text-sm text-slate-500">Tiada dokumen dijumpai untuk carian ini.</div>`;
+        return;
+      }
+
+      const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+
+      container.innerHTML = filtered.map(d => {
+        let badgeColor = 'bg-slate-100 text-slate-700';
+        if (d.category.includes('KPM')) badgeColor = 'bg-blue-100 text-blue-800';
+        if (d.category.includes('JAIS')) badgeColor = 'bg-emerald-100 text-emerald-800';
+        if (d.category.includes('Pentadbiran')) badgeColor = 'bg-amber-100 text-amber-800';
+
+        const fmt = d.format || 'PDF';
+        let fmtStyle = 'bg-rose-50 text-rose-700 border-rose-200';
+        if (fmt === 'WORD') fmtStyle = 'bg-sky-50 text-sky-700 border-sky-200';
+        if (fmt === 'EXCEL') fmtStyle = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (fmt === 'FOLDER') fmtStyle = 'bg-amber-50 text-amber-700 border-amber-200';
+
+        const isNew = d.createdAt && (Date.now() - d.createdAt < threeDaysMs);
+        const newBadge = isNew ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-red-600 text-white tracking-wide">BAHARU</span>` : '';
+
+        const deleteBtn = currentRole === 'gpk'
+          ? `<button onclick="window.deleteDocItem('${d.id}')" class="text-xs text-red-600 hover:underline font-medium cursor-pointer">Padam</button>`
+          : '';
+
+        return `
+          <div class="bento-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md ${badgeColor}">${d.category}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${fmtStyle}">${fmt}</span>
+                  ${newBadge}
+                </div>
+                <span class="text-[11px] text-slate-400">${d.date || ''}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base leading-snug">${d.title}</h4>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${d.desc || ''}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-900 hover:bg-blue-800 px-3.5 py-2 rounded-lg transition shadow-xs">
+                  📥 Muat Turun
+                </a>
+                <button onclick="window.shareWhatsApp('${d.title.replace(/'/g, "\\'")}', '${d.url}')" title="Kongsi ke WhatsApp" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-2 rounded-lg transition cursor-pointer">
+                  Kongsi
+                </button>
+              </div>
+              ${deleteBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // PAUTAN PANTAS UMUM
+    window.openLinkModal = function() {
+      document.getElementById('linkName').value = '';
+      document.getElementById('linkUrl').value = '';
+      const modal = document.getElementById('linkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeLinkModal = function() {
+      const modal = document.getElementById('linkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveLink = async function() {
+      const name = document.getElementById('linkName').value.trim();
+      const tag = document.getElementById('linkTag').value;
+      const url = document.getElementById('linkUrl').value.trim();
+      if (!name || !url) return alert('Sila lengkapkan nama dan alamat URL.');
+
+      const id = 'link-' + Date.now();
+      const newLink = { id, name, tag, url };
+      window.closeLinkModal();
+
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'links', id), newLink);
+      } else {
+        state.links.push(newLink);
+        window.renderLinks();
+      }
+    };
+
+    window.deleteLinkItem = async function(id) {
+      if (!confirm('Padam pautan ini?')) return;
+      if (db && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'links', id));
+      } else {
+        state.links = state.links.filter(l => l.id !== id);
+        window.renderLinks();
+      }
+    };
+
+    window.renderLinks = function() {
+      const container = document.getElementById('linksContainer');
+      container.innerHTML = state.links.map(l => {
+        const tagStyle = l.tag === 'KPM' ? 'bg-blue-100 text-blue-800' : (l.tag === 'JAIS' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700');
+        const delBtn = currentRole === 'gpk' ? `<button onclick="window.deleteLinkItem('${l.id}')" class="text-[11px] text-red-500 hover:underline cursor-pointer">Padam</button>` : '';
+        return `
+          <div class="bento-card p-5 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2.5">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md ${tagStyle}">${l.tag}</span>
+                ${delBtn}
+              </div>
+              <h4 class="font-bold text-sm text-slate-900">${l.name}</h4>
+            </div>
+            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="mt-4 text-xs font-bold text-blue-900 hover:underline inline-flex items-center gap-1">
+              Buka Portal ↗
+            </a>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // SISTEM & PAUTAN PERIBADI GPK (SULIT)
+    window.openPrivateLinkModal = function() {
+      document.getElementById('privLinkName').value = '';
+      document.getElementById('privLinkDesc').value = '';
+      document.getElementById('privLinkUrl').value = '';
+      const modal = document.getElementById('privateLinkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closePrivateLinkModal = function() {
+      const modal = document.getElementById('privateLinkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.savePrivateLink = async function() {
+      const name = document.getElementById('privLinkName').value.trim();
+      const desc = document.getElementById('privLinkDesc').value.trim();
+      const url = document.getElementById('privLinkUrl').value.trim();
+      if (!name || !url) return alert('Sila masukkan Nama Sistem dan Alamat URL.');
+
+      const id = 'priv-' + Date.now();
+      const newItem = { id, name, desc: desc || 'Sistem pengurusan khas GPK.', url };
+      window.closePrivateLinkModal();
+
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'private_links', id), newItem);
+      } else {
+        state.privateLinks.unshift(newItem);
+        renderPrivateLinks();
+      }
+    };
+
+    window.deletePrivateLink = async function(id) {
+      if (!confirm('Padam sistem peribadi ini?')) return;
+      if (db && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'private_links', id));
+      } else {
+        state.privateLinks = state.privateLinks.filter(p => p.id !== id);
+        renderPrivateLinks();
+      }
+    };
+
+    function renderPrivateLinks() {
+      const container = document.getElementById('privateLinksContainer');
+      if (!container) return;
+
+      if (state.privateLinks.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white/80 border border-dashed border-amber-300 rounded-xl p-5 text-center">
+            <p class="text-xs text-slate-600 font-medium">Belum ada pautan sistem peribadi ditambah.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Klik "+ Tambah Sistem Peribadi" di penjuru atas kanan untuk memasukkan pautan Sistem Jana Jadual Sekolah anda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.privateLinks.map(p => `
+        <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">SULIT GPK</span>
+              <button onclick="window.deletePrivateLink('${p.id}')" class="text-[11px] text-red-500 hover:underline cursor-pointer">Padam</button>
+            </div>
+            <h4 class="font-bold text-sm text-slate-900">${p.name}</h4>
+            <p class="text-xs text-slate-500 mt-1">${p.desc}</p>
+          </div>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-3.5 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-amber-300 bg-slate-900 hover:bg-slate-800 px-3 py-2 rounded-lg transition">
+            🚀 Lancarkan Sistem ↗
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // SENARAI SEMAK GPK
+    window.addTask = async function() {
+      const input = document.getElementById('newTaskInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      const id = 'task-' + Date.now();
+      const newTask = { id, text, done: false };
+
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tasks', id), newTask);
+      } else {
+        state.tasks.unshift(newTask);
+        renderTasks();
+      }
+    };
+
+    window.toggleTask = async function(id) {
+      const target = state.tasks.find(t => t.id === id);
+      if (!target) return;
+      const updated = { ...target, done: !target.done };
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tasks', id), updated);
+      } else {
+        target.done = !target.done;
+        renderTasks();
+      }
+    };
+
+    window.deleteTask = async function(id) {
+      if (db && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tasks', id));
+      } else {
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        renderTasks();
+      }
+    };
+
+    function renderTasks() {
+      const container = document.getElementById('taskListContainer');
+      const pending = state.tasks.filter(t => !t.done).length;
+      document.getElementById('statPendingTasks').textContent = pending;
+
+      if (state.tasks.length === 0) {
+        container.innerHTML = `<li class="py-4 text-xs text-slate-400 text-center">Tiada tugasan direkodkan.</li>`;
+        return;
+      }
+
+      container.innerHTML = state.tasks.map(t => `
+        <li class="py-3 flex items-center justify-between gap-3">
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="window.toggleTask('${t.id}')" class="w-4 h-4 rounded text-blue-900" />
+            <span class="text-sm ${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${t.text}</span>
+          </label>
+          <button onclick="window.deleteTask('${t.id}')" class="text-xs text-red-500 hover:underline cursor-pointer">Padam</button>
+        </li>
+      `).join('');
+    }
+
+    // REKOD GURU GANTI (RELIEF)
+    window.addRelief = async function() {
+      const absent = document.getElementById('relAbsent').value.trim();
+      const reason = document.getElementById('relReason').value.trim();
+      const cls = document.getElementById('relClass').value.trim();
+      const sub = document.getElementById('relSub').value.trim();
+
+      if (!absent || !cls || !sub) return alert('Sila isi nama guru tidak hadir, kelas/masa, dan guru ganti.');
+
+      const id = 'rel-' + Date.now();
+      const item = { id, absent, reason: reason || '-', cls, sub };
+
+      document.getElementById('relAbsent').value = '';
+      document.getElementById('relReason').value = '';
+      document.getElementById('relClass').value = '';
+      document.getElementById('relSub').value = '';
+
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reliefs', id), item);
+      } else {
+        state.reliefs.unshift(item);
+        renderReliefs();
+      }
+    };
+
+    window.deleteRelief = async function(id) {
+      if (db && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reliefs', id));
+      } else {
+        state.reliefs = state.reliefs.filter(r => r.id !== id);
+        renderReliefs();
+      }
+    };
+
+    function renderReliefs() {
+      const tbody = document.getElementById('reliefTableBody');
+      document.getElementById('statTotalRelief').textContent = state.reliefs.length;
+
+      if (state.reliefs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Tiada rekod guru ganti hari ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.reliefs.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-medium text-slate-900">${r.absent}</td>
+          <td class="py-2.5 px-3 text-slate-600">${r.reason}</td>
+          <td class="py-2.5 px-3 text-slate-700">${r.cls}</td>
+          <td class="py-2.5 px-3 font-semibold text-blue-900">${r.sub}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="window.deleteRelief('${r.id}')" class="text-xs text-red-500 hover:underline cursor-pointer">Padam</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // TUKAR PIN
+    window.updatePin = function() {
+      const val = document.getElementById('newPinInput').value.trim();
+      if (val.length < 4) return alert('PIN mestilah sekurang-kurangnya 4 aksara/nombor.');
+      gpkPin = val;
+      localStorage.setItem('gpk_portal_pin', val);
+      document.getElementById('newPinInput').value = '';
+      alert('Nombor PIN baharu berjaya disimpan!');
+    };
+
+    // SAMBUNGAN FIREBASE & REAL-TIME SYNC
+    async function initCloud() {
+      setLiveDate();
+      applyBranding();
+      window.renderDocs();
+      window.renderLinks();
+      renderPrivateLinks();
+      renderTasks();
+      renderReliefs();
+
+      const badge = document.getElementById('cloudStatusBadge');
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+
+        badge.textContent = 'Awan Aktif';
+        badge.className = 'hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium';
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'branding'), (docSnap) => {
+          if (docSnap.exists()) {
+            state.branding = { ...state.branding, ...docSnap.data() };
+            applyBranding();
+          }
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'docs'), (snap) => {
+          if (!snap.empty) {
+            state.docs = snap.docs.map(d => d.data()).sort((a, b) => (b.id > a.id ? 1 : -1));
+            window.renderDocs();
+          }
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'links'), (snap) => {
+          if (!snap.empty) {
+            state.links = snap.docs.map(d => d.data());
+            window.renderLinks();
+          }
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'private_links'), (snap) => {
+          state.privateLinks = snap.docs.map(d => d.data());
+          renderPrivateLinks();
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'tasks'), (snap) => {
+          if (!snap.empty) {
+            state.tasks = snap.docs.map(d => d.data());
+            renderTasks();
+          }
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'reliefs'), (snap) => {
+          state.reliefs = snap.docs.map(d => d.data());
+          renderReliefs();
+        });
+
+      } catch (e) {
+        console.error('Ralat Firebase:', e);
+        badge.textContent = 'Mod Lokal';
+        badge.className = 'hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium';
+      }
+    }
+
+    initCloud();
+  </script>
+</body>
+</html>
